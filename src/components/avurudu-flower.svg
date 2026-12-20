@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24">
+  <defs>
+    <linearGradient id="coral" x2="0" y2="1">
+      <stop stop-color="#fa4255"/>
+      <stop offset="1" stop-color="#ffac1c"/>
+    </linearGradient>
+  </defs>
+  <path id="petal" fill="url(#coral)" stroke="#ffbc51" stroke-width=".7" d="M0 1C-6-4-5-11 0-11S6-5 0 1"/>
+  <use href="#petal" transform="rotate(72)"/>
+  <use href="#petal" transform="rotate(144)"/>
+  <use href="#petal" transform="rotate(216)"/>
+  <use href="#petal" transform="rotate(288)"/>
+  <circle r="3.4" fill="#fff191"/>
+</svg>

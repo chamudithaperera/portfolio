@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import './ChristmasTheme.css';
+import './SeasonalTheme.css';
 
 // The whole part of the offset selects a sprite tile, the fraction starts it mid-fall.
 const itemPaths = [
@@ -19,11 +19,11 @@ function PointerSparkles() {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce), (forced-colors: active)');
     let lastMove;
 
-    function emit(x, y, dx, dy, crystal) {
+    function emit(x, y, dx, dy, accent) {
       // Bound the effect even during rapid clicks or paused animations.
       if (host.childElementCount >= 40) host.firstElementChild.remove();
       const particle = document.createElement('span');
-      particle.className = crystal ? 'winter-crystal' : 'winter-spark';
+      particle.className = accent ? 'seasonal-accent' : 'seasonal-spark';
       particle.style.left = `${x}px`;
       particle.style.top = `${y}px`;
       particle.style.setProperty('--dx', `${dx}px`);
@@ -63,12 +63,12 @@ function PointerSparkles() {
     };
   }, []);
 
-  return <div ref={layer} className="winter-sparkles" onAnimationEnd={event => event.target.remove()} />;
+  return <div ref={layer} className="seasonal-sparkles" onAnimationEnd={event => event.target.remove()} />;
 }
 
-function Decorations() {
-  // Keep each flake's trajectory stable through route changes.
-  const [flakes] = useState(() => Array.from({ length: 72 }, () => ({
+function Decorations({ season }) {
+  // Keep trajectories stable through route changes.
+  const [particles] = useState(() => Array.from({ length: season === 'avurudu' ? 42 : 72 }, () => ({
     left: `${Math.random() * 100}%`,
     '--size': `${1.5 + Math.random() * 2.5}px`,
     '--drift': `${Math.random() * 100 - 50}px`,
@@ -78,9 +78,9 @@ function Decorations() {
   })));
 
   return (
-    <div className="christmas-theme" aria-hidden="true">
-      <div className="christmas-lights" />
-      <div className="christmas-items">
+    <div className={`seasonal-theme ${season}-theme`} aria-hidden="true">
+      <div className="seasonal-garland" />
+      <div className="seasonal-items">
         {itemPaths.map(({ left, duration, offset, size }) => (
           <span key={left} style={{
             left,
@@ -91,22 +91,30 @@ function Decorations() {
         ))}
       </div>
       <PointerSparkles />
-      {flakes.map((style, index) => (
-        <span className="christmas-flake" key={index} style={style} />
+      {particles.map((style, index) => (
+        <span className="seasonal-particle" key={index} style={style} />
       ))}
     </div>
   );
 }
 
-export default function ChristmasTheme() {
-  const [active, setActive] = useState(() => new Date().getMonth() === 11);
+function seasonFor(date) {
+  switch (date.getMonth()) {
+    case 3: return 'avurudu';
+    case 11: return 'christmas';
+    default: return null;
+  }
+}
+
+export default function SeasonalTheme() {
+  const [season, setSeason] = useState(() => seasonFor(new Date()));
 
   useEffect(() => {
     let timer;
     function refresh() {
       clearTimeout(timer);
       const now = new Date();
-      setActive(now.getMonth() === 11);
+      setSeason(seasonFor(now));
       const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
       timer = setTimeout(refresh, midnight - now);
     }
@@ -119,5 +127,5 @@ export default function ChristmasTheme() {
     };
   }, []);
 
-  return active ? <Decorations /> : null;
+  return season ? <Decorations key={season} season={season} /> : null;
 }

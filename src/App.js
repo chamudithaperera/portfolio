@@ -5,7 +5,7 @@ import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-route
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Home, { FloatingAiAgent, GamesPage, PricingPage, ProjectsPage, ReviewPage } from './pages/Home';
 import { ThemeProvider } from './theme';
-import ChristmasTheme from './components/ChristmasTheme';
+import SeasonalTheme from './components/SeasonalTheme';
 import WelcomeIntro from './components/WelcomeIntro';
 
 // Keep game engines and admin tools out of the portfolio's initial download.
@@ -119,7 +119,7 @@ function AppContent({ introActive }) {
 function App() {
   return (
     <ThemeProvider>
-      <ChristmasTheme />
+      <SeasonalTheme />
       <Router basename={process.env.PUBLIC_URL || '/'}>
         <WelcomeIntro>
           {introActive => (

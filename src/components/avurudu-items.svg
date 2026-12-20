@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="48" viewBox="0 0 576 48" stroke="#4a2021" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Twelve 48px tiles. The sun also decorates the portfolio name. -->
+  <defs>
+    <g id="sun">
+      <path d="M0-23 4-15 11-20 11-11 20-11 15-4 23 0 15 4 20 11 11 11 11 20 4 15 0 23-4 15-11 20-11 11-20 11-15 4-23 0-15-4-20-11-11-11-11-20-4-15Z" fill="#ff8423" stroke="#ffac22" stroke-width="1.3"/>
+      <circle r="13.5" fill="#ffdb45" stroke="#b94116"/>
+      <path d="M-8-1q3-4 6 0m4 0q3-4 6 0M-5 5q5 5 10 0" fill="none"/>
+      <circle cy="-6" r="1.5" stroke="none" fill="#ed4b2e"/>
+    </g>
+    <g id="betel">
+      <path d="M0 0Q-4 4-9-1C-16-10-3-21 0-29 3-21 16-10 9-1Q4 4 0 0Z" fill="#35b874" stroke="#0d5848"/>
+      <path d="M0 4v-26M0-6l-6-6m6 6 6-6" stroke="#dbed78" fill="none" stroke-width="1.6"/>
+    </g>
+    <g id="kokis" fill="none">
+      <path id="loops" d="M0 0C-22-22 22-22 0 0S22 22 0 0" stroke="#ffb51b" stroke-width="4"/>
+      <use href="#loops" transform="rotate(60)"/>
+      <use href="#loops" transform="rotate(-60)"/>
+      <circle r="17" stroke="#ffd44e" stroke-width="3"/>
+      <circle r="4" fill="#ea6b13" stroke="#ffd44e"/>
+    </g>
+    <g id="flame" stroke="none">
+      <path fill="#ff7026" d="M0 0C-12-5-1-12-2-21 8-11 10-3 0 0"/>
+      <path fill="#fff376" d="M0 0Q-5-2 1-12 6-3 0 0"/>
+    </g>
+    <g id="pot">
+      <path fill="#d76234" d="M-12-12H12C7-4 19-7 18 5Q17 17 0 17T-18 5C-19-7-7-4-12-12Z"/>
+      <path fill="#ffca45" d="M-18 1Q0 5 18 1V7Q0 12-18 7Z"/>
+      <path fill="#14987e" d="M-14 10Q0 14 14 10L7 16H-7Z"/>
+      <ellipse cy="-12" rx="14" ry="4" fill="#f99c4e"/>
+    </g>
+    <g id="grain" fill="#ffca37" stroke="#bd5e0b" stroke-width="1">
+      <ellipse rx="3.2" ry="6" transform="translate(-4) rotate(-38)"/>
+      <ellipse rx="3.2" ry="6" transform="translate(4) rotate(38)"/>
+    </g>
+  </defs>
+  <use href="#sun" x="24" y="24"/>
+  <g id="betel-leaves" transform="translate(72 39)">
+    <use href="#betel" transform="rotate(-48)"/>
+    <use href="#betel" transform="rotate(48)"/>
+    <use href="#betel" transform="scale(1.15)"/>
+  </g>
+  <g id="milk-boiling" transform="translate(120 25)">
+    <use href="#pot"/>
+    <path fill="#fff5da" d="M-14-12Q-15-18-9-18C-7-25-2-23 1-21Q9-24 11-17 18-16 14-10V-1A3 3 0 0 1 8-1V-8Q6-10 4-7V-5A3 3 0 0 1-2-5V-9Z"/>
+    <circle cx="11" cy="6" r="2" fill="#fff5da" stroke="none"/>
+    <path d="m-14 20 28-5m-28 0 28 5" stroke="#95421d" stroke-width="4"/>
+    <use href="#flame" transform="translate(0 21) scale(.65)"/>
+  </g>
+  <use href="#kokis" x="168" y="24"/>
+  <g id="oil-lamp" transform="translate(216 24)">
+    <use href="#flame"/>
+    <path fill="#ffbf29" d="M-21-2Q0 5 21-2L12 6Q0 10-12 6Z"/>
+    <path fill="#ff9a19" d="M-4 8H4L3 14 13 19H-13L-3 14Z"/>
+    <path d="M-13 19H13M-7 9H7" stroke="#ffe67f" stroke-width="3"/>
+    <use href="#flame" transform="translate(-17 -3) scale(.5)"/>
+    <use href="#flame" transform="translate(17 -3) scale(.5)"/>
+  </g>
+  <g id="kiribath" transform="translate(264 25)">
+    <path d="M-22 4 1-12 22 4 0 18Z" stroke="#0c604a" fill="#38b577"/>
+    <path fill="#ffedbf" d="M-15-8H15V4L0 13-15 4Z"/>
+    <path d="M0 0V12" stroke="#c18848"/>
+    <path fill="#fffdf0" d="M-15-8 0-17 15-8 0 1Z"/>
+    <path d="m-4-9 2 1m6 0-2 1m-11 7 1 2m15-2 1-2" stroke="#bd803b"/>
+    <path d="M13 4Q10-2 15-2 18-8 20-2 24 0 20 4Z" fill="#ee452e"/>
+  </g>
+  <g id="drum" transform="translate(312 27) rotate(-15)">
+    <path d="M-12-10 1-21M-3-11 14-18" stroke="#ffbd5c" stroke-width="3.5"/>
+    <path fill="#bc4024" d="M-16-11Q0-15 15-11C21-10 21 10 15 11Q0 15-16 11Z"/>
+    <path d="M-10-10-5 11 1-11 7 11 13-10" stroke="#ffde71" fill="none"/>
+    <path d="M-13-10Q0-13 15-10M-13 10Q0 13 15 10" fill="none" stroke="#ffab28" stroke-width="3"/>
+    <ellipse cx="-15" rx="6" ry="11" fill="#ffedb9"/>
+    <ellipse cx="-15" rx="2" ry="5" fill="#77322c" stroke="none"/>
+  </g>
+  <g id="paddy" transform="translate(360 24)">
+    <path d="M-15 20Q-7-9 12-18" fill="none" stroke-width="3" stroke="#ffcd39"/>
+    <path d="M-15 20Q-5 3 19 5 1 12-15 20M-14 16Q-23-3-16-18-8-6-14 16" stroke="#1f8750" fill="#7dd844"/>
+    <use href="#grain" transform="translate(-3 0) rotate(37)"/>
+    <use href="#grain" transform="translate(3 -7) rotate(50)"/>
+    <use href="#grain" transform="translate(11 -13) rotate(62)"/>
+  </g>
+  <g id="home" transform="translate(408 24)">
+    <path fill="#ffdc91" d="M-16-6H16V17H-16Z"/>
+    <path fill="#db6220" d="M-22-3 0-20 22-3Q19 3 15-2 10 3 7-2 3 3 0-2-3 3-7-2-10 3-15-2-19 3-22-3Z"/>
+    <path d="m-10-7 8-9m2 9v-9m10 9-8-9" stroke="#ffb63a"/>
+    <path fill="#78371f" d="M-5 17V4Q0 0 5 4V17"/>
+    <path d="M-19 18H19" stroke="#ffb136" stroke-width="4"/>
+    <path d="M-12 5h3v4h-3Zm21 0h3v4H9Z" fill="#2aa18c"/>
+  </g>
+  <g id="sun-and-moon" transform="translate(456 24)">
+    <use href="#sun" transform="translate(-5 0) scale(.8)"/>
+    <path fill="#fff6c5" d="M2-19C17-10 17 10 2 19C29 17 29-17 2-19Z"/>
+  </g>
+  <g id="sweet-tray" transform="translate(504 25)">
+    <ellipse cy="7" rx="22" ry="10" fill="#35ae74"/>
+    <use href="#kokis" transform="translate(-6 -7) scale(.7)"/>
+    <use href="#kokis" transform="translate(10 -4) scale(.55)"/>
+    <path fill="#e37c25" d="M-16 9Q-20 1-10 1L-6-6 0 1Q9 3 6 10Q-6 16-16 9Z"/>
+    <path d="m-10 6 2-2m5 0 2 2" stroke="#ffdb69"/>
+    <circle cx="12" cy="6" r="6.5" fill="#ffbf3f"/>
+  </g>
+  <g id="coconut" transform="translate(552 24)">
+    <use href="#betel" transform="translate(-7 10) rotate(34) scale(1.14)"/>
+    <circle cx="-7" cy="4" r="14" fill="#bd663a"/>
+    <path d="M-14-3Q-21 5-13 12" stroke="#ffab59" fill="none"/>
+    <g transform="translate(7 7) rotate(-25)">
+      <path fill="#9e482c" d="M-14-1Q-14 13 0 13T14-1Z"/>
+      <ellipse cy="-2" rx="14" ry="8" fill="#fff"/>
+      <ellipse cy="-2" rx="8" ry="4" fill="#ffedbe" stroke="#e4bf82"/>
+    </g>
+  </g>
+</svg>
