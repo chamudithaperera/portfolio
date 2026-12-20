@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="48" viewBox="0 0 576 48" stroke="#041d33" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Twelve 48px tiles in a single row. -->
+  <defs>
+    <g id="bow">
+      <path d="M0 0Q-12-10-11-2V3Q-11 8 0 2Q11 8 11 3V-2Q12-10 0 0Z"/>
+      <rect x="-3" y="-2" width="6" height="6" rx="2" fill="#fff0ed"/>
+    </g>
+    <path id="star" d="M0-21 6-8 21-6 10 5 13 20 0 13-13 20-10 5-21-6-6-8Z"/>
+  </defs>
+  <g id="gingerbread" fill="#ffae76">
+    <path d="M17 17a10 10 0 1 1 14 0h8a5 5 0 0 1 0 10h-8l7 10a5.5 5.5 0 0 1-9 6l-5-8-5 8a5.5 5.5 0 0 1-9-6l7-10H9a5 5 0 0 1 0-10Z"/>
+    <path d="M20 10h.1m7.9 0h.1M21 13q3 4 6 0M24 23v.4m0 5v.4"/>
+    <path stroke="#fff" d="M10 19v6m28-6v6M13 36l6 4m10 0 6-4"/>
+  </g>
+  <g id="wreath" transform="translate(48)">
+    <path fill="#209a97" fill-rule="evenodd" d="M4 25a20 20 0 1 0 40 0 20 20 0 1 0-40 0M13 25a11 11 0 1 0 22 0 11 11 0 1 0-22 0"/>
+    <path d="M21 9 15 21l6-2 3-8 4 9 5 1-6-13" fill="#f34d72"/>
+    <use href="#bow" x="24" y="8" fill="#f34d72"/>
+    <g fill="#ffb272">
+      <circle cx="9" cy="24" r="3"/><circle cx="39" cy="24" r="3"/>
+      <circle cx="15" cy="37" r="3"/><circle cx="33" cy="37" r="3"/>
+    </g>
+  </g>
+  <g id="present" transform="translate(96)">
+    <path fill="#209a97" d="M7 19h34v25H7Z"/>
+    <path fill="none" stroke="#ffb272" stroke-width="4" d="M24 14C2 11 19-9 24 14 46 11 29-9 24 14"/>
+    <path fill="#f34d72" d="M4 13h40v9H4Z"/>
+    <path fill="#ffb272" d="M7 29h34v6H7ZM20 13h8v31h-8Z"/>
+  </g>
+  <g id="candy-cane" transform="translate(144)" fill="none">
+    <g stroke-width="13"><path id="cane" d="M13 18a11 11 0 0 1 22 0v23"/></g>
+    <use href="#cane" stroke="#fff" stroke-width="8.5"/>
+    <path d="m9 14 8 2m0-11 5 6m9-6-4 6m4 10 8-6m-8 17 8-6m-8 17 8-6" stroke="#f34d72" stroke-width="4" stroke-linecap="butt"/>
+  </g>
+  <g id="snowman" transform="translate(192)" fill="#fff">
+    <path d="M13 35 3 20m32 15 10-15M3 25l4 1m38-1-4 1"/>
+    <ellipse cx="24" cy="34" rx="14" ry="11"/>
+    <circle cx="24" cy="18" r="11"/>
+    <path fill="#209a97" d="M14 24q10 5 20 0l2 5q-6 3-16 2l-1 8-6-1 2-8-3-1Z"/>
+    <path fill="#f34d72" d="M11 16C10 0 33-5 40 14l-5-2 1 5q-10-8-25-1Z"/>
+    <circle cx="40" cy="15" r="4"/>
+    <path d="M20 18h.2m7.8 0h.2M22 22q2 2 4 0M25 35v.2m0 4v.2"/>
+  </g>
+  <g id="bauble" transform="translate(240)">
+    <circle cx="24" cy="7" r="4" fill="none"/>
+    <path d="M18 8h12v8H18Z" fill="#ffb272"/>
+    <circle cx="24" cy="29" r="16" fill="#fff0ed"/>
+    <path d="M9 23h30q2 6 0 12H9q-2-6 0-12Z" fill="#f34d72"/>
+    <path d="M8 29q4-5 8 0t8 0 8 0 8 0v5H8Z" fill="#209a97"/>
+  </g>
+  <g id="stocking" transform="translate(288)">
+    <path fill="#ffae76" d="M18 9h22v25q0 10-10 10H15a10 10 0 0 1 0-20h3Z"/>
+    <path fill="#209a97" d="M15 24a10 10 0 0 0 0 20q4-10 0-20ZM40 34q-10 0-10 10 10 0 10-10Z"/>
+    <rect x="14" y="3" width="29" height="10" rx="5" fill="#209a97"/>
+    <path d="m23 19-6-3v6l6-1 7 2 2-6Z" fill="#209a97"/>
+    <circle cx="23" cy="20" r="3.5" fill="#f34d72"/>
+  </g>
+  <g id="cookie" transform="translate(360 24)">
+    <use href="#star" fill="#ffae76"/>
+    <use href="#star" transform="scale(.73)" stroke-dasharray="4 5" fill="none"/>
+    <circle r="4" fill="#ff8284"/>
+  </g>
+  <g id="tree" transform="translate(384)">
+    <path fill="#fff0ed" d="M20 36h8v9h-8Z"/>
+    <path fill="#209a97" d="M24 7 7 40h34Z"/>
+    <path fill="none" d="M12 31q4-3 8 0t8 0 8 0M17 22q3-3 7 0t7 0"/>
+    <use href="#star" transform="translate(24 9) scale(.37)" fill="#ffb272" stroke-width="5"/>
+    <circle cx="20" cy="27" r="2.5" fill="#ffb272"/>
+    <circle cx="29" cy="35" r="2.5" fill="#f34d72"/>
+  </g>
+  <g id="santa" transform="translate(432)">
+    <rect x="12" y="10" width="26" height="35" rx="13" fill="#fff"/>
+    <rect x="12" y="17" width="26" height="15" rx="7" fill="#ffe9e8"/>
+    <path fill="#f34d72" d="M6 26v-8C6-3 39-3 39 18H12v8Z"/>
+    <rect x="10" y="16" width="31" height="6" rx="3" fill="#fff"/>
+    <circle cx="7" cy="26" r="5" fill="#fff"/>
+    <path d="M20 26h.4m9.6 0h.4M16 32q3 8 9 1 6 7 9-1" fill="#fff"/>
+    <path d="M25 6v7m-3-5 6 4m-6 0 6-4" stroke="#fff0ed" stroke-width="1.7"/>
+  </g>
+  <g id="bell" transform="translate(480)">
+    <circle cx="24" cy="40" r="5" fill="#ffb272"/>
+    <path d="M8 35v-9a16 16 0 0 1 32 0v9Z" fill="#f34d72"/>
+    <path d="M13 26q0-7 5-9" fill="none" stroke="#fff"/>
+    <rect x="5" y="34" width="38" height="7" rx="3.5" fill="#f34d72"/>
+    <use href="#bow" x="24" y="8" fill="#209a97"/>
+  </g>
+  <g id="reindeer" transform="translate(528)" fill="#ffae76">
+    <path d="M17 18Q18 10 10 10T3 4m7 6V3m21 15q-1-8 7-8t7-6m-7 6V3" fill="none" stroke="#ffcc89"/>
+    <path d="M14 22Q9 15 2 21q5 8 12 3m20-2q5-7 12-1-5 8-12 3"/>
+    <path d="M12 24C10 11 38 11 36 24l-3 14c-2 10-16 10-18 0Z"/>
+    <path d="M18 26h.4m11.6 0h.4" stroke-width="3.5"/>
+    <ellipse cx="24" cy="40" rx="6" ry="5" fill="#f34d72"/>
+  </g>
+</svg>

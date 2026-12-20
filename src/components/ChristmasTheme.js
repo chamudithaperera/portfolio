@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import './ChristmasTheme.css';
 
+// The whole part of the offset selects a sprite tile, the fraction starts it mid-fall.
+const itemPaths = [
+  { left: '3%', duration: 18, offset: 2.56, size: 28 },
+  { left: '95.5%', duration: 21, offset: 4.18, size: 30 },
+  { left: '71%', duration: 24, offset: 8.83, size: 25 },
+  { left: '48%', duration: 20, offset: 0.35, size: 27 },
+  { left: '21%', duration: 23, offset: 6.91, size: 24 },
+  { left: '85%', duration: 19, offset: 10.65, size: 23 },
+];
+
 function PointerSparkles() {
   const layer = useRef(null);
 
@@ -70,6 +80,16 @@ function Decorations() {
   return (
     <div className="christmas-theme" aria-hidden="true">
       <div className="christmas-lights" />
+      <div className="christmas-items">
+        {itemPaths.map(({ left, duration, offset, size }) => (
+          <span key={left} style={{
+            left,
+            '--item-size': `${size}px`,
+            '--fall-time': `${duration}s`,
+            animationDelay: `${-duration * offset}s`,
+          }} />
+        ))}
+      </div>
       <PointerSparkles />
       {flakes.map((style, index) => (
         <span className="christmas-flake" key={index} style={style} />

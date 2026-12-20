@@ -12,6 +12,7 @@ test.each([2026, 2027])('switches at both local midnight boundaries in %i', year
   act(() => jest.advanceTimersByTime(1000));
   expect(container.querySelector('.christmas-lights')).toBeInTheDocument();
   expect(container.querySelector('.christmas-flake')).toBeInTheDocument();
+  expect(container.querySelector('.christmas-items > span')).toBeInTheDocument();
 
   act(() => jest.advanceTimersByTime(new Date(year + 1, 0, 1) - Date.now() - 1));
   expect(container).not.toBeEmptyDOMElement();
