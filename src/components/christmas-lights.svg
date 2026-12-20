@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="32" viewBox="0 0 320 32">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fff5cb"/>
+      <stop offset=".25" stop-color="#ffcc72" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#ffb952" stop-opacity="0"/>
+    </radialGradient>
+    <g id="light">
+      <circle r="11" fill="url(#halo)"/>
+      <circle r="2.3" fill="#ffda90"/>
+      <circle r="1.5" fill="#fffbe6"/>
+    </g>
+    <g id="star">
+      <circle r="13" fill="url(#halo)" opacity=".6"/>
+      <path d="M0-7 1.8-2.2 7-2 3 1.4 4.3 6.2 0 3.5-4.3 6.2-3 1.4-7-2-1.8-2.2Z" fill="#ffdb8a"/>
+      <path d="M0-7 0 0-7-2-1.8-2.2ZM0 0 7-2 3 1.4 4.3 6.2Z" fill="#fff8d8"/>
+    </g>
+  </defs>
+  <path d="M0 0Q80 19 160 0Q240 19 320 0M80 9.5v6" fill="none" stroke="#e9bd73" stroke-opacity=".55"/>
+  <use href="#light" x="24" y="5"/>
+  <use href="#light" x="52" y="8.5"/>
+  <use href="#star" x="80" y="18"/>
+  <use href="#light" x="108" y="8.5"/>
+  <use href="#light" x="136" y="5"/>
+  <use href="#light" x="184" y="5"/>
+  <use href="#light" x="212" y="8.5"/>
+  <use href="#light" x="240" y="9.5"/>
+  <use href="#light" x="268" y="8.5"/>
+  <use href="#light" x="296" y="5"/>
+</svg>

@@ -1,0 +1,76 @@
+.christmas-theme {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.christmas-lights {
+  height: 32px;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  animation: christmas-glow 5s ease-in-out infinite alternate;
+  background: url('./christmas-lights.svg') repeat-x top center;
+}
+
+@keyframes christmas-glow {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+
+.christmas-theme ~ * span.brand {
+  position: relative;
+}
+
+.christmas-theme ~ * span.brand::before {
+  content: "";
+  position: absolute;
+  width: 1.75em;
+  height: 1.32em;
+  left: -.65em;
+  bottom: calc(50% + .1em);
+  background: url('./santa-hat.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: -16px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 5px #b1deff;
+  animation: christmas-snowfall linear infinite;
+}
+
+[data-theme='light'] .christmas-flake {
+  background: #a6c9e8;
+  box-shadow: 0 0 3px #fff;
+}
+
+.christmas-theme .christmas-flake:nth-of-type(9n) {
+  width: 14px;
+  height: 14px;
+  background: url('./crystal.svg') center / contain no-repeat;
+  box-shadow: none;
+}
+
+@keyframes christmas-snowfall {
+  50% { transform: translate(var(--drift), 50vh) rotate(90deg); }
+  100% { transform: translateY(calc(100vh + 24px)) rotate(180deg); }
+}
+
+@media (max-width: 700px) {
+  .christmas-lights { background-size: 220px auto; }
+  .christmas-flake:nth-of-type(n+29) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-lights { animation: none; }
+  .christmas-flake { display: none; animation: none; }
+}
+
+@media print, (forced-colors: active) {
+  .christmas-theme { display: none; }
+}
