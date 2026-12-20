@@ -74,3 +74,36 @@
 @media print, (forced-colors: active) {
   .christmas-theme { display: none; }
 }
+
+.winter-sparkles > span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  filter: drop-shadow(0 0 3px #ffc666);
+  animation: winter-scatter 620ms cubic-bezier(.16, .7, .35, 1) forwards;
+}
+
+.winter-spark::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: radial-gradient(white, #ffcf70 65%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.winter-sparkles .winter-crystal {
+  width: 17px;
+  height: 17px;
+  filter: drop-shadow(0 0 3px #78baff);
+  background: url('./crystal.svg') center / contain no-repeat;
+  animation-duration: 850ms;
+}
+
+@keyframes winter-scatter {
+  from { transform: translate(-50%, -50%) scale(1); }
+  40% { opacity: 1; }
+  to {
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(110deg) scale(.35);
+    opacity: 0;
+  }
+}
