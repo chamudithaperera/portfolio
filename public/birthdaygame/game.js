@@ -72,6 +72,7 @@ $('stay').onclick=()=>{confirm.close();fx('tap');};
 $('exit').onclick=()=>{confirm.close();fx('tap');start();};
 showSound();
 const timers=new Set();
+let onLeave=null;
 function after(ms,fn) {
   const id=setTimeout(()=>{
     timers.delete(id);
@@ -82,16 +83,17 @@ function after(ms,fn) {
 }
 function say(str){$('live').textContent=str;}
 function hud(filled){
-  lives.replaceChildren(...[0,1,2].map(i=>sprite('heart',i>=filled)));
-  lives.setAttribute('aria-label',filled+' of 3 quests complete');
+  lives.replaceChildren(...[0,1,2,3].map(i=>sprite('heart',i>=filled)));
+  lives.setAttribute('aria-label',filled+' of 4 quests complete');
 }
 function openScene(id,filled){
+  if(onLeave){try{onLeave();}catch{}onLeave=null;}
   timers.forEach(t=>clearTimeout(t));timers.clear();
   const onTitle=id==='start'||id==='waiting';
   game.className=id;
   home.hidden=onTitle||id==='birthday'||id==='letter'||id==='hug';
   hud(filled);
-  if(onTitle)lives.setAttribute('aria-label','Three hearts');
+  if(onTitle)lives.setAttribute('aria-label','Four hearts');
   scene.className='stage '+id+'-scene';
   scene.replaceChildren();
   say('');
@@ -380,7 +382,7 @@ function match(){
           }
           waiting=false;
           if(matches===3){
-            hud(2);after(800,()=>next(2,'Perfect match!', 'You and me, obviously. The cards did okay too.',wish));
+            hud(2);after(800,()=>next(2,'Perfect match!', 'You and me, obviously. Now come catch me!',maze));
           }
         });
       }else{
@@ -403,8 +405,228 @@ function match(){
     b.append(back,face);board.append(b);
   });
 }
+function maze(){
+  const p=openScene('maze',2);
+  const header=intro('Catch Chamu!','Swipe, tap next to Hashi, or use the arrows.');
+  const map=[
+    '#########',
+    '#...#...#',
+    '#.#.#.#.#',
+    '#.#...#.#',
+    '#.#.#.#.#',
+    '#...#...#',
+    '#.#.#.#.#',
+    '#...#...#',
+    '#########'
+  ];
+  const rows=map.length,cols=map[0].length;
+  const openAt=(x,y)=>y>=0&&y<rows&&x>=0&&x<cols&&map[y][x]!=='#';
+  const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+  let hashi={x:1,y:1},chamu={x:7,y:7};
+  let dodges=0,berriesGot=0,done=false;
+  const berries=new Set(['7,1','1,7','4,3']);
+  const veggies=new Set(['5,5','3,6']);
+  const count=el('div','counter');
+  count.setAttribute('role','img');
+  const updateCount=()=>{
+    count.replaceChildren(sprite('berry'),el('span','',berriesGot+' / 3'));
+    count.setAttribute('aria-label',berriesGot+' of 3 strawberries collected');
+  };
+  updateCount();
+  header.append(count);
+
+  const board=el('div','maze-board');
+  board.style.setProperty('--cols',cols);
+  board.setAttribute('role','application');
+  board.setAttribute('aria-label','Garden maze. Guide Hashi to catch Chamu.');
+  const cells=[];
+  for(let y=0;y<rows;y++){
+    for(let x=0;x<cols;x++){
+      const wall=map[y][x]==='#';
+      const cell=el('div','maze-cell '+(wall?'wall':'path'));
+      if(!wall){
+        cell.dataset.x=x;cell.dataset.y=y;
+        cell.addEventListener('click',()=>{
+          if(done)return;
+          const dx=x-hashi.x,dy=y-hashi.y;
+          if(Math.abs(dx)+Math.abs(dy)===1)step(dx,dy);
+          else if(dx!==0||dy!==0){
+            if(Math.abs(dx)>=Math.abs(dy))step(Math.sign(dx),0);
+            else step(0,Math.sign(dy));
+          }
+        });
+      }
+      if(wall&&(x+y)%3===0)cell.classList.add('blossom');
+      board.append(cell);
+      cells.push(cell);
+    }
+  }
+  const hashiEl=el('div','maze-actor hashi');
+  const hashiSprite=person('letter');
+  hashiEl.append(hashiSprite);
+  const chamuEl=el('div','maze-actor chamu');
+  const chamuSprite=person('cheer');
+  chamuEl.append(chamuSprite);
+  const itemEls=new Map();
+  for(const k of berries){
+    const [bx,by]=k.split(',').map(Number);
+    const it=el('div','maze-item berry-item');
+    it.append(sprite('berry'));
+    it.style.left=(bx*100/cols)+'%';it.style.top=(by*100/rows)+'%';
+    it.style.width=(100/cols)+'%';it.style.height=(100/rows)+'%';
+    board.append(it);itemEls.set(k,it);
+  }
+  for(const k of veggies){
+    const [vx,vy]=k.split(',').map(Number);
+    const it=el('div','maze-item veggie-item');
+    it.append(sprite('veggie'));
+    it.style.left=(vx*100/cols)+'%';it.style.top=(vy*100/rows)+'%';
+    it.style.width=(100/cols)+'%';it.style.height=(100/rows)+'%';
+    board.append(it);itemEls.set(k,it);
+  }
+  for(const actor of [hashiEl,chamuEl]){
+    actor.style.width=(100/cols)+'%';actor.style.height=(100/rows)+'%';
+    board.append(actor);
+  }
+  const placeActors=()=>{
+    hashiEl.style.transform=`translate(${hashi.x*100}%, ${hashi.y*100}%)`;
+    chamuEl.style.transform=`translate(${chamu.x*100}%, ${chamu.y*100}%)`;
+  };
+  placeActors();
+
+  const mascot=el('div','little-guide maze-guide');
+  const bubble=el('span','bubble','Catch me if you can, Hashi!');
+  const guidePortrait=el('span','guide-portrait');
+  const guide=person('cheer');
+  guidePortrait.append(guide,nameBubble('Chamu'));
+  mascot.append(guidePortrait,bubble);
+
+  let bubbleTimer;
+  function speak(str,pName='cheer',persist=false){
+    pose(guide,pName);
+    bubble.textContent=str;
+    say(str);
+    clearTimeout(bubbleTimer);
+    if(!persist)bubbleTimer=after(2200,()=>{
+      if(!done){pose(guide,dodges>=2?'smitten':'cheer');}
+    });
+  }
+
+  function dodge(){
+    const spots=[{x:7,y:1},{x:1,y:7},{x:1,y:1},{x:7,y:7}].filter(s=>dist(s,hashi)>=4&&dist(s,chamu)>=3);
+    if(!spots.length)return false;
+    const nextSpot=spots[Math.floor(Math.random()*spots.length)];
+    sprinkle(chamuEl,8);
+    chamu={...nextSpot};
+    dodges++;
+    placeActors();
+    fx('hop');
+    hop(chamuEl);
+    if(dodges===1)speak('Too slow, cutie! Over here!','cheer');
+    else speak('Okay okay, last dodge! Come get me!','smitten');
+    return true;
+  }
+
+  function step(dx,dy){
+    if(done)return;
+    const nx=hashi.x+dx,ny=hashi.y+dy;
+    if(!openAt(nx,ny)){
+      fx('miss');
+      hop(hashiEl);
+      return;
+    }
+    const key=nx+','+ny;
+    if(veggies.has(key)){
+      veggies.delete(key);
+      const it=itemEls.get(key);
+      if(it){sprinkle(it,6);it.remove();}
+      fx('funny');
+      hop(hashiEl);
+      speak('Hey! You stepped on my broccoli!','cheer');
+      hashi={x:nx,y:ny};
+      placeActors();
+      return;
+    }
+    hashi={x:nx,y:ny};
+    placeActors();
+    fx('tap');
+    if(berries.has(key)){
+      berries.delete(key);
+      berriesGot++;
+      updateCount();
+      const it=itemEls.get(key);
+      if(it){sprinkle(it,10);it.remove();}
+      fx('catch');
+      speak(berriesGot===3?'Ooh, all the strawberries!':'Yum, save one for me!','smitten');
+    }
+    if(hashi.x===chamu.x&&hashi.y===chamu.y){
+      done=true;
+      pose(hashiSprite,'wink');
+      pose(chamuSprite,'smitten');
+      sprinkle(chamuEl,22);
+      hud(3);
+      speak('You caught me! Fine, I’m all yours.','smitten',true);
+      celebrate();
+      after(850,()=>next(3,'You caught me!','Okay, I let you win… mostly. Now make a wish!',wish));
+      return;
+    }
+    if(dodges<2&&dist(hashi,chamu)<=2){
+      after(140,dodge);
+    }
+  }
+
+  const dpad=el('div','dpad');
+  dpad.setAttribute('role','group');
+  dpad.setAttribute('aria-label','Move Hashi');
+  const mkArrow=(label,cls,dx,dy,glyph)=>{
+    const b=btn(label,'dpad-btn '+cls,()=>step(dx,dy));
+    b.textContent=glyph;
+    return b;
+  };
+  dpad.append(
+    mkArrow('Move up','up',0,-1,'▲'),
+    mkArrow('Move left','left',-1,0,'◄'),
+    mkArrow('Move down','down',0,1,'▼'),
+    mkArrow('Move right','right',1,0,'►')
+  );
+
+  let startX=0,startY=0,tracking=false;
+  const onPointerDown=e=>{
+    if(e.target.closest('button'))return;
+    tracking=true;startX=e.clientX;startY=e.clientY;
+  };
+  const onPointerUp=e=>{
+    if(!tracking)return;tracking=false;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+    if(Math.abs(dx)>=Math.abs(dy))step(Math.sign(dx),0);
+    else step(0,Math.sign(dy));
+  };
+  board.addEventListener('pointerdown',onPointerDown);
+  window.addEventListener('pointerup',onPointerUp);
+
+  const onKey=e=>{
+    if(confirm.open||done)return;
+    const dir={
+      ArrowUp:[0,-1],w:[0,-1],W:[0,-1],
+      ArrowDown:[0,1],s:[0,1],S:[0,1],
+      ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],
+      ArrowRight:[1,0],d:[1,0],D:[1,0]
+    }[e.key];
+    if(!dir)return;
+    e.preventDefault();
+    step(dir[0],dir[1]);
+  };
+  window.addEventListener('keydown',onKey);
+  onLeave=()=>{
+    window.removeEventListener('keydown',onKey);
+    window.removeEventListener('pointerup',onPointerUp);
+  };
+
+  p.append(header,board,dpad,mascot);
+}
 function wish(){
-  const p=openScene('wish',2);
+  const p=openScene('wish',3);
   const header=intro('Make a wish!', 'Tap each flame to blow out the candles.');
   const dessert=el('div','dessert');
   dessert.append(decorate(sprite('cake'),'cake'));
@@ -428,7 +650,7 @@ function wish(){
           hop(c);
         });
       }else if(!remaining){
-        waiting=true;hud(3);line.textContent='Wish sent with love!';
+        waiting=true;hud(4);line.textContent='Wish sent with love!';
         after(720,birthday);
       }else say(remaining+' candles left.');
     });
@@ -442,7 +664,7 @@ function replay(){
   return b;
 }
 function birthday(){
-  const p=openScene('birthday',3);
+  const p=openScene('birthday',4);
   const h=el('h1','greeting');
   h.append(el('span','sr','Happy Birthday, my love!'),sprite('letters','Happy Birthday,','pink'),sprite('letters','my love!','pink'));
   const party=perch('party',true);
@@ -450,7 +672,7 @@ function birthday(){
   fx('yay');celebrate();
 }
 function letter(){
-  const p=openScene('letter',3);
+  const p=openScene('letter',4);
   const note=el('article','note');
   const stamp=el('div','seal');stamp.append(sprite('heart'));
   const h=el('h1','','Happy birthday, my love!');
@@ -466,7 +688,7 @@ function letter(){
   p.append(note,replay());
 }
 function showHug(){
-  const p=openScene('hug',3);
+  const p=openScene('hug',4);
   const hugs=[
     'One giant hug. More in person!',
     'This one comes with a forehead kiss.',

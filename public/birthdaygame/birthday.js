@@ -2,7 +2,7 @@
 const Birthday = (() => {
   'use strict';
   const opensAt = '2026-12-31T00:01:00+05:30';
-  const countdownEnabled = true;
+  const countdownEnabled = false; // TEMP: set to true to re-enable countdown
   const target = Date.parse(opensAt);
   function remaining(now) {
     const ms = Math.max(0, target - now);
