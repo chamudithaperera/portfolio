@@ -2,6 +2,7 @@
 const Birthday = (() => {
   'use strict';
   const opensAt = '2026-12-31T00:01:00+05:30';
+  const countdownEnabled = false; // TEMP: set to true to re-enable countdown
   const target = Date.parse(opensAt);
   function remaining(now) {
     const ms = Math.max(0, target - now);
@@ -47,6 +48,10 @@ const Birthday = (() => {
   }
 
   function watch(draw, enter) {
+    if (!countdownEnabled) {
+      enter();
+      return;
+    }
     let offset = 0, timer, active = true, measuring = false, measured = false;
     let lastSync = 0, lastCheck = 0;
     function tick() {
