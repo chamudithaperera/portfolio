@@ -423,7 +423,8 @@ function maze(){
   const openAt=(x,y)=>y>=0&&y<rows&&x>=0&&x<cols&&map[y][x]!=='#';
   const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
   let hashi={x:1,y:1},chamu={x:7,y:7};
-  let dodges=0,berriesGot=0,done=false;
+  let dodges=0,berriesGot=0,done=false,resetting=false,dodgeTimer=null;
+  const startPos={x:1,y:1};
   const berries=new Set(['7,1','1,7','4,3']);
   const veggies=new Set(['5,5','3,6']);
   const count=el('div','counter');
@@ -446,15 +447,6 @@ function maze(){
       const cell=el('div','maze-cell '+(wall?'wall':'path'));
       if(!wall){
         cell.dataset.x=x;cell.dataset.y=y;
-        cell.addEventListener('click',()=>{
-          if(done)return;
-          const dx=x-hashi.x,dy=y-hashi.y;
-          if(Math.abs(dx)+Math.abs(dy)===1)step(dx,dy);
-          else if(dx!==0||dy!==0){
-            if(Math.abs(dx)>=Math.abs(dy))step(Math.sign(dx),0);
-            else step(0,Math.sign(dy));
-          }
-        });
       }
       if(wall&&(x+y)%3===0)cell.classList.add('blossom');
       board.append(cell);
@@ -513,6 +505,8 @@ function maze(){
   }
 
   function dodge(){
+    dodgeTimer=null;
+    if(done||resetting||dodges>=2)return false;
     const spots=[{x:7,y:1},{x:1,y:7},{x:1,y:1},{x:7,y:7}].filter(s=>dist(s,hashi)>=4&&dist(s,chamu)>=3);
     if(!spots.length)return false;
     const nextSpot=spots[Math.floor(Math.random()*spots.length)];
@@ -521,30 +515,40 @@ function maze(){
     dodges++;
     placeActors();
     fx('hop');
-    hop(chamuEl);
+    hop(chamuSprite);
     if(dodges===1)speak('Too slow, cutie! Over here!','cheer');
     else speak('Okay okay, last dodge! Come get me!','smitten');
     return true;
   }
 
   function step(dx,dy){
-    if(done)return;
+    if(done||resetting)return;
     const nx=hashi.x+dx,ny=hashi.y+dy;
     if(!openAt(nx,ny)){
       fx('miss');
-      hop(hashiEl);
+      hop(hashiSprite);
       return;
     }
     const key=nx+','+ny;
     if(veggies.has(key)){
-      veggies.delete(key);
-      const it=itemEls.get(key);
-      if(it){sprinkle(it,6);it.remove();}
-      fx('funny');
-      hop(hashiEl);
-      speak('Hey! You stepped on my broccoli!','cheer');
+      if(dodgeTimer){clearTimeout(dodgeTimer);dodgeTimer=null;}
+      resetting=true;
       hashi={x:nx,y:ny};
       placeActors();
+      const it=itemEls.get(key);
+      if(it)sprinkle(it,8);
+      fx('funny');
+      hop(hashiSprite);
+      speak('Eek! Broccoli! Back to the start!','cheer');
+      after(360,()=>{
+        if(done)return;
+        hashi={...startPos};
+        placeActors();
+        sprinkle(hashiEl,8);
+        fx('hop');
+        hop(hashiSprite);
+        resetting=false;
+      });
       return;
     }
     hashi={x:nx,y:ny};
@@ -560,6 +564,7 @@ function maze(){
       speak(berriesGot===3?'Ooh, all the strawberries!':'Yum, save one for me!','smitten');
     }
     if(hashi.x===chamu.x&&hashi.y===chamu.y){
+      if(dodgeTimer){clearTimeout(dodgeTimer);dodgeTimer=null;}
       done=true;
       pose(hashiSprite,'wink');
       pose(chamuSprite,'smitten');
@@ -570,8 +575,8 @@ function maze(){
       after(850,()=>next(3,'You caught me!','Okay, I let you win… mostly. Now make a wish!',wish));
       return;
     }
-    if(dodges<2&&dist(hashi,chamu)<=2){
-      after(140,dodge);
+    if(dodges<2&&dist(hashi,chamu)<=2&&!dodgeTimer){
+      dodgeTimer=after(140,dodge);
     }
   }
 
@@ -590,23 +595,44 @@ function maze(){
     mkArrow('Move right','right',1,0,'►')
   );
 
-  let startX=0,startY=0,tracking=false;
+  let startX=0,startY=0,tracking=false,pointerId=null;
   const onPointerDown=e=>{
-    if(e.target.closest('button'))return;
-    tracking=true;startX=e.clientX;startY=e.clientY;
+    if(!e.isPrimary||e.target.closest('button'))return;
+    tracking=true;pointerId=e.pointerId;startX=e.clientX;startY=e.clientY;
+  };
+  const onPointerCancel=()=>{
+    tracking=false;pointerId=null;
   };
   const onPointerUp=e=>{
-    if(!tracking)return;tracking=false;
+    if(!tracking||(pointerId!==null&&e.pointerId!==pointerId))return;
+    tracking=false;pointerId=null;
     const dx=e.clientX-startX,dy=e.clientY-startY;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
-    if(Math.abs(dx)>=Math.abs(dy))step(Math.sign(dx),0);
-    else step(0,Math.sign(dy));
+    if(Math.max(Math.abs(dx),Math.abs(dy))>=18){
+      if(Math.abs(dx)>=Math.abs(dy))step(Math.sign(dx),0);
+      else step(0,Math.sign(dy));
+      return;
+    }
+    const targetCell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.maze-cell.path');
+    if(!targetCell)return;
+    const tx=Number(targetCell.dataset.x),ty=Number(targetCell.dataset.y);
+    const mx=tx-hashi.x,my=ty-hashi.y;
+    if(mx===0&&my===0)return;
+    if(Math.abs(mx)>=Math.abs(my)){
+      if(openAt(hashi.x+Math.sign(mx),hashi.y))step(Math.sign(mx),0);
+      else if(my!==0)step(0,Math.sign(my));
+      else step(Math.sign(mx),0);
+    }else{
+      if(openAt(hashi.x,hashi.y+Math.sign(my)))step(0,Math.sign(my));
+      else if(mx!==0)step(Math.sign(mx),0);
+      else step(0,Math.sign(my));
+    }
   };
   board.addEventListener('pointerdown',onPointerDown);
   window.addEventListener('pointerup',onPointerUp);
+  window.addEventListener('pointercancel',onPointerCancel);
 
   const onKey=e=>{
-    if(confirm.open||done)return;
+    if(confirm.open||done||resetting)return;
     const dir={
       ArrowUp:[0,-1],w:[0,-1],W:[0,-1],
       ArrowDown:[0,1],s:[0,1],S:[0,1],
@@ -619,8 +645,10 @@ function maze(){
   };
   window.addEventListener('keydown',onKey);
   onLeave=()=>{
+    if(dodgeTimer){clearTimeout(dodgeTimer);dodgeTimer=null;}
     window.removeEventListener('keydown',onKey);
     window.removeEventListener('pointerup',onPointerUp);
+    window.removeEventListener('pointercancel',onPointerCancel);
   };
 
   p.append(header,board,dpad,mascot);
