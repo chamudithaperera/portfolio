@@ -1769,6 +1769,11 @@ app.post('/api/admin/reorder', requireAdmin, async (req, res) => {
 });
 
 if (hasBuild) {
+  app.use(
+    '/birthdaygame',
+    express.static(path.join(buildDir, 'birthdaygame')),
+    (_req, res) => res.sendStatus(404),
+  );
   app.use(express.static(buildDir, { index: false }));
   app.use((req, res, next) => {
     if (!['GET', 'HEAD'].includes(req.method) || req.path.startsWith('/api/')) {
