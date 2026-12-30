@@ -1771,7 +1771,19 @@ app.post('/api/admin/reorder', requireAdmin, async (req, res) => {
 if (hasBuild) {
   app.use(
     '/birthdaygame',
-    express.static(path.join(buildDir, 'birthdaygame')),
+    express.static(path.join(buildDir, 'birthdaygame'), {
+      etag: true,
+      lastModified: true,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-cache');
+        } else if (/\.(webp|png|jpg|jpeg|svg|ttf|woff2?)$/i.test(filePath)) {
+          res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+        } else if (/\.(js|css)$/i.test(filePath)) {
+          res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+        }
+      },
+    }),
     (_req, res) => res.sendStatus(404),
   );
   app.use(express.static(buildDir, { index: false }));

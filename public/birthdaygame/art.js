@@ -11,7 +11,11 @@ const Art = (() => {
   function grid(c) {
     const g=c.getContext('2d');
     g.imageSmoothingEnabled=false;
-    const rect=(x,y,w,h,col)=>{ g.fillStyle=col; g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); };
+    let lastStyle='';
+    const rect=(x,y,w,h,col)=>{
+      if(col!==lastStyle){g.fillStyle=col;lastStyle=col;}
+      g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+    };
     const dot=(x,y,col)=>rect(x,y,1,1,col);
     function oval(cx,cy,rx,ry,col) {
       for(let j=-ry;j<=ry;j++){

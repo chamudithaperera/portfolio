@@ -112,7 +112,7 @@ header>button{pointer-events:auto}
 /* Six transparent game sprites, each in its own square on the sheet. */
 .character{
   display:block;aspect-ratio:1;pointer-events:none;flex:none;
-  background:url("art/characters.webp") no-repeat 0 0 / 300% 200%;
+  background:url("art/characters.webp?v=32") no-repeat 0 0 / 300% 200%;
 }
 .character[data-pose="wink"]{background-position:50% 0}
 .character[data-pose="cheer"]{background-position:100% 0}
